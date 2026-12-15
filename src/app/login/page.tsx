@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useApp } from "@/lib/store";
 import { Field, inputClass } from "@/components/PageHeader";
 import { AuthCard, PORTAL, RolePicker } from "@/components/AuthCard";
+import GoogleButton from "@/components/GoogleButton";
 import type { Role } from "@/types";
 
 function nameFrom(id: string) {
@@ -22,8 +23,18 @@ export default function LoginPage() {
 
   return (
     <AuthCard title="Sign in to DengueNet BD" intro="You don’t need an account to see the map or call for help.">
+      <div className="mt-6">
+        <GoogleButton />
+      </div>
+
+      <div className="my-5 flex items-center gap-3 text-[12.5px] text-muted">
+        <span className="h-px flex-1 bg-gray-200" />
+        or use the demo sign-in
+        <span className="h-px flex-1 bg-gray-200" />
+      </div>
+
       <form
-        className="mt-6 flex flex-col gap-4"
+        className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
           signIn({
