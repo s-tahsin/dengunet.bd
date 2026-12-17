@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -24,7 +26,7 @@
     "input-otp": "^1.5.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.88.0",
-    "next": "16.2.10",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-day-picker": "^10.0.2",
     "react-dom": "19.2.4",
@@ -38,13 +40,14 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/leaflet": "^1.9.22",
-    "@types/node": "^20",
+    "@types/node": "26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "^9",
-    "eslint-config-next": "16.2.10",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^3.2.7"
+    "vitest": "5.1.2"
   }
 }
