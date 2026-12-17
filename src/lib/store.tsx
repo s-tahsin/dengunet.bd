@@ -9,6 +9,9 @@ import ambulanceData from "@/data/ambulances.json";
 import { assessAll, RISK_LABEL } from "@/lib/agents/risk";
 import { buildPlan } from "@/lib/agents/coordinator";
 import { findShortages, MEDICINE_LABEL } from "@/lib/agents/supply";
+import { saveBedsToDatabase, type BedSaveResult } from "@/lib/supabase/beds";
+
+export type { BedSaveResult };
 
 interface AppState {
   districts: District[];
@@ -26,7 +29,7 @@ interface AppState {
   user: SessionUser | null;
   signIn: (u: SessionUser) => void;
   signOut: () => void;
-  updateHospital: (id: string, freeBeds: number, icuFree: number) => void;
+  updateHospital: (id: string, freeBeds: number, icuFree: number) => Promise<BedSaveResult>;
 }
 
 const SESSION_KEY = "denguenet-user";
@@ -176,15 +179,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, []);
 
+  // Updates the beds on screen straight away, then saves them to the database.
   const updateHospital = useCallback(
-    (id: string, freeBeds: number, icuFree: number) => {
+    async (id: string, freeBeds: number, icuFree: number): Promise<BedSaveResult> => {
       const h = hospitals.find((x) => x.id === id);
-      if (!h) return;
+      if (!h) return "offline";
       setHospitals((hs) => hs.map((x) => (x.id === id ? { ...x, freeBeds, icuFree } : x)));
+      const result = await saveBedsToDatabase(id, freeBeds, icuFree);
       setEvents((ev) => [
-        log("Hospital", `${h.name} updated: ${freeBeds} dengue beds and ${icuFree} ICU beds free.`),
+        log(
+          "Hospital",
+          `${h.name} updated: ${freeBeds} dengue beds and ${icuFree} ICU beds free` +
+            (result === "saved" ? " (saved to the database)." : "."),
+        ),
         ...ev,
       ]);
+      return result;
     },
     [hospitals],
   );

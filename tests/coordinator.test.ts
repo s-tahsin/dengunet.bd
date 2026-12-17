@@ -265,3 +265,44 @@ describe("Coordinator Agent - Additional Tests", () => {
     }
   });
 });
+
+describe("Coordinator Agent - Hospital Distance Sorting", () => {
+  it("selects the nearest eligible hospital", () => {
+    const fartherHospital: Hospital = {
+      ...availableHospital,
+      id: "h3",
+      name: "Farther Test Hospital",
+      lat: 24.30,
+      lng: 90.42,
+      freeBeds: 60,
+    };
+
+    const result = buildPlan(
+      "dhaka",
+      districts,
+      [
+        fullHospital,
+        fartherHospital,
+        availableHospital,
+      ],
+      pharmacies,
+      risk
+    );
+
+    const hospitalAction = result.find(
+      (a) => a.agent === "Hospital"
+    );
+
+    expect(hospitalAction).toBeDefined();
+
+    expect(hospitalAction?.title).toContain(
+      availableHospital.name
+    );
+
+    expect(hospitalAction?.title).not.toContain(
+      fartherHospital.name
+    );
+
+    expect(hospitalAction?.status).toBe("pending");
+  });
+});
